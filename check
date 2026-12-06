@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t . -v
+for module in jsonpath_rfc9535_check jsonpath_rfc9535_check.cli; do
+    python3 -B -m "$module" --queries-file samples/valid_queries.txt --data samples/store.json >/dev/null
+    status=0
+    python3 -B -m "$module" --queries-file samples/failing_queries.txt >/dev/null || status=$?
+    [ "$status" -eq 1 ]
+    python3 -B -m "$module" --bundle samples/bundle_sample.json --json | python3 -B -c 'import json, sys; json.load(sys.stdin)'
+    status=0
+    python3 -B -m "$module" >/dev/null 2>&1 || status=$?
+    [ "$status" -eq 2 ]
+done
+python3 -B - <<'PY'
+from pathlib import Path
+for path in Path('.').rglob('*'):
+    if path.is_symlink() or path.name == '__pycache__':
+        raise SystemExit('Unexpected link or bytecode directory')
+    if path.is_file():
+        content = path.read_bytes()
+        if bytes([0]) in content:
+            raise SystemExit('NUL byte in file')
+        content.decode('utf-8')
+PY
