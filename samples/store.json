@@ -1,0 +1,1 @@
+{"store":{"book":[{"id":"bk-101","title":"JSON Patterns","price":15,"note":null,"tags":["json","data"]},{"id":"bk-202","title":"Compact Parsers","price":8,"tags":["code"]},{"id":"bk-303","title":"Query Design","price":20,"tags":[]}],"meta":{"owner's\\note":"catalog","ctrl\u0007bell":"bell","café":"coffee","flags":[true,false,1,0,null]}}}
