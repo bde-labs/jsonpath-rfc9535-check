@@ -1,0 +1,16 @@
+# Invalid queries
+store.book[0].title
+$[store]
+$[?@.price = 8]
+$[?@.price < 10 and @.active == true]
+$[?@.title =~ /Graph/]
+$..book[0]^
+$.store.meta.*~
+$.store.book[(@.length - 1)]
+$[?@.* == 1]
+$[?length(@.a)]
+$[?match(@.a, "x") == true]
+$[?match(@.a, "\\d+")]
+$[9007199254740992]
+$[-0]
+ $.store.book[0]
