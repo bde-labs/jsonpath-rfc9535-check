@@ -1,0 +1,12 @@
+$.store.book[?@.price < 10].title
+$.store.book[?@.note == null].id
+$.store.book[?@.note == @.missing].id
+$.store.book[::-1].id
+$.store.book[::0]
+$.store.book[?match(@.id, "bk-[0-9]+")].id
+$.store.book[?length(@.tags) == 2].id
+$.store.book[?count(@.tags[*]) == 1].id
+$.store.meta['owner\'s\\note']
+$.store.meta['ctrl\u0007bell']
+$.store.meta.flags[?@ == true]
+$..title
