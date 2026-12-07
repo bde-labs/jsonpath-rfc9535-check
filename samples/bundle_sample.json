@@ -1,0 +1,1 @@
+{"queries":[{"query":"$.store.book","expect_valid":true},{"query":"$[::-1]","expect_valid":true},{"query":"$[store]","expect_valid":false},{"query":"$[-0]","expect_valid":false},{"query":"$[?true]","expect_valid":false}]}

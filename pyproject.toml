@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsonpath-rfc9535-check"
+version = "0.1.0"
+description = "Offline JSONPath parser, linter, evaluator, and normalized path CLI."
+requires-python = ">=3.9"
+dependencies = []
+license = "MIT"
+keywords = ["jsonpath", "rfc9535", "iregexp", "rfc9485", "linter", "cli"]
+
+[project.scripts]
+jsonpath-rfc9535-check = "jsonpath_rfc9535_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/jsonpath-rfc9535-check"
+Repository = "https://github.com/bde-labs/jsonpath-rfc9535-check"
+Issues = "https://github.com/bde-labs/jsonpath-rfc9535-check/issues"
